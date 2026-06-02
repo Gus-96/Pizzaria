@@ -17,14 +17,16 @@ body{
 nav {
     background:#c62828;
     color:white;
-    padding:10px 10px;
+    padding:10px 0px;
+    text-align: center;
 }
 
 nav a{
     color:white;
     text-decoration:none;
-    margin-left:20px;
     font-weight:bold;
+    display: inline-block; /* ou inline, que é o padrão */
+    margin: 0 10px 0 0;
 }
 
 .hero{
@@ -77,19 +79,18 @@ nav a{
 }
 
 .section{
-    padding:70px 8%;
+    padding:50px 8%;
 }
 
 .section h2{
-    text-align:center;
-    margin-bottom:40px;
+    margin-bottom:10px;
     color:#c62828;
 }
 
 .menu{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:25px;
+    grid-template-columns:repeat(auto-fit,minmax(216px,1fr));
+    gap:15px;
 }
 
 .card{

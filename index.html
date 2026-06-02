@@ -6,90 +6,289 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <title>🍕 Pizzaria Império N4</title>
 <link rel="stylesheet" href="styles.css">
+<style>
+    /* Estilos adicionais para os botões de tamanho */
+    .price-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 15px;
+    }
 
+    .size-buttons {
+        display: flex;
+        gap: 8px;
+    }
+
+    .size-btn {
+        padding: 6px 16px;
+        font-size: 0.9rem;
+        font-weight: bold;
+        border: 2px solid #e67e22;
+        background-color: white;
+        color: #e67e22;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .size-btn.active {
+        background-color: #e67e22;
+        color: white;
+    }
+
+    .size-btn:hover {
+        background-color: #e67e22;
+        color: white;
+    }
+
+    .price {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #e67e22;
+    }
+
+    @media (max-width: 700px) {
+        .price-container {
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+</style>
 </head>
 <body>
 
-  <header>
+<header>
     <section class="hero">
-      <div class="hero-content">
-        <div class="test">
-          <h1>Pizzaria Império</h1>
-          <p>Seg, Qui, Sex, Sáb das 18:30 às 23:00</p>
-          <a href="#menu" class="btn">Chamar no WhatsApp</a>
+        <div class="hero-content">
+            <div class="test">
+                <h1>Pizzaria Império</h1>
+                <p>Seg, Qui, Sex, Sáb das 18:30 às 23:00</p>
+                <a href="#menu" class="btn">Chamar no WhatsApp</a>
+            </div>
         </div>
-      </div>
     </section>
     <nav>
-        <a href="#atendimento">Atendimento</a>
-        <a href="#localizacao">Localização</a>
+        <a href="#brotinho">Brotinho</a>
+        <a href="#calzone">Calzone</a>
+        <a href="#bebidas">Bebidas</a>
+        <a href="#atendimento">Contatos</a>
     </nav>
-  </header>
+</header>
 
-  
-<section class="section" id="menu">
-    <h2>Nosso Cardápio</h2>
+<!-- Container onde os cards serão gerados dinamicamente -->
+<div id="app">
+    <!-- Pizza -->
+    <section class="section" id="pizza">
+        <h2>Pizza</h2>
+        <div class="menu" id="menu-pizza"></div>
+    </section>
 
-    <div class="menu">
+    <!-- Brotinho -->
+    <section class="section" id="brotinho">
+        <h2>Brotinho</h2>
+        <div class="menu" id="menu-brotinho"></div>
+    </section>
 
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1604382355076-af4b0eb60143?auto=format&fit=crop&w=800&q=80" alt="">
-            <div class="card-content">
-                <h3>Pizza Margherita</h3>
-                <p>Molho especial, mussarela e manjericão.</p>
-                <div class="price">R$ 39,90</div>
-            </div>
-        </div>
+    <!-- Calzone -->
+    <section class="section" id="calzone">
+        <h2>Calzone</h2>
+        <div class="menu" id="menu-calzone"></div>
+    </section>
 
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&fit=crop&w=800&q=80" alt="">
-            <div class="card-content">
-                <h3>Calabresa Premium</h3>
-                <p>Calabresa fatiada, cebola e queijo.</p>
-                <div class="price">R$ 44,90</div>
-            </div>
-        </div>
-
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1511689660979-10d2b1aada49?auto=format&fit=crop&w=800&q=80" alt="">
-            <div class="card-content">
-                <h3>Quatro Queijos</h3>
-                <p>Mussarela, parmesão, provolone e gorgonzola.</p>
-                <div class="price">R$ 49,90</div>
-            </div>
-        </div>
-
-        <div class="card">
-          <img src="https://images.unsplash.com/photo-1511689660979-10d2b1aada49?auto=format&fit=crop&w=800&q=80" alt="">
-          <div class="card-content">
-              <h3>Quatro Queijos</h3>
-              <p>Mussarela, parmesão, provolone e gorgonzola.</p>
-              <div class="price">R$ 49,90</div>
-          </div>
-      </div>
-
-    </div>
-</section>
+    <!-- Bebidas -->
+    <section class="section" id="bebidas">
+        <h2>Bebidas</h2>
+        <div class="menu" id="menu-bebidas"></div>
+    </section>
+</div>
 
 <section class="section contact" id="atendimento">
-  <p>Seg, Qui, Sex, Sáb das 18:30 às 23:00</p>
-  <a href="#menu" class="btn">Chamar no WhatsApp</a>
-  <p>ou ligue no número (87) 99126-3006</p>
+    <p>Seg, Qui, Sex, Sáb das 18:30 às 23:00</p>
+    <a href="#menu" class="btn">Chamar no WhatsApp</a>
+    <p>ou ligue no número (87) 99126-3006</p>
 </section>
 
 <section class="text-center" id="localizacao">
-  <div id="map"></div>
+    <div id="map"></div>
 </section>
 
-<script src="script.js"></script>
-<script
-  async
-  defer
-  src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBHWFSVoMgSKoSrXTLz8ecKtnjr7FZOJzs&callback=initMap&libraries=&v=weekly">
+<script>
+    // ============================================
+    // BANCO DE DADOS DOS ITENS
+    // ============================================
+    const cardapio = {
+        pizza: [
+            { nome: "🍕 A moda da casa", imagem: "https://images.unsplash.com/photo-1604382355076-af4b0eb60143?auto=format&fit=crop&w=800&q=80", ingredientes: "Molho, mussarela, presunto, milho, calabresa, cebola, catupiry e orégano.", precoG: 39.90, precoM: 32.90 },
+            { nome: "🍕 Calabresa Premium", imagem: "https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&fit=crop&w=800&q=80", ingredientes: "Calabresa fatiada, cebola e queijo.", precoG: 44.90, precoM: 37.90 },
+            { nome: "🍕 Quatro Queijos", imagem: "https://images.unsplash.com/photo-1511689660979-10d2b1aada49?auto=format&fit=crop&w=800&q=80", ingredientes: "Mussarela, parmesão, provolone e gorgonzola.", precoG: 49.90, precoM: 42.90 },
+            { nome: "🍕 Pizza Margherita", imagem: "https://images.unsplash.com/photo-1604382355076-af4b0eb60143?auto=format&fit=crop&w=800&q=80", ingredientes: "Molho especial, mussarela e manjericão.", precoG: 39.90, precoM: 32.90 },
+            { nome: "🍕 Portuguesa", imagem: "https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&fit=crop&w=800&q=80", ingredientes: "Presunto, ovo, cebola, ervilha, mussarela.", precoG: 47.90, precoM: 40.90 },
+            { nome: "🍕 Frango com Catupiry", imagem: "https://images.unsplash.com/photo-1511689660979-10d2b1aada49?auto=format&fit=crop&w=800&q=80", ingredientes: "Frango desfiado, catupiry e milho.", precoG: 49.90, precoM: 42.90 },
+            { nome: "🍕 Pepperoni", imagem: "https://images.unsplash.com/photo-1604382355076-af4b0eb60143?auto=format&fit=crop&w=800&q=80", ingredientes: "Pepperoni e mussarela.", precoG: 52.90, precoM: 45.90 },
+            { nome: "🍕 Napolitana", imagem: "https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&fit=crop&w=800&q=80", ingredientes: "Tomate, mussarela, parmesão e manjericão.", precoG: 44.90, precoM: 37.90 },
+            { nome: "🍕 Vegetariana", imagem: "https://images.unsplash.com/photo-1511689660979-10d2b1aada49?auto=format&fit=crop&w=800&q=80", ingredientes: "Palmito, milho, ervilha, brócolis e mussarela.", precoG: 46.90, precoM: 39.90 },
+            { nome: "🍕 Baiana", imagem: "https://images.unsplash.com/photo-1604382355076-af4b0eb60143?auto=format&fit=crop&w=800&q=80", ingredientes: "Calabresa, pimenta, cebola e mussarela.", precoG: 45.90, precoM: 38.90 },
+            { nome: "🍕 Alho e Óleo", imagem: "https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&fit=crop&w=800&q=80", ingredientes: "Alho frito, óleo e mussarela.", precoG: 41.90, precoM: 34.90 },
+            { nome: "🍕 Mussarela", imagem: "https://images.unsplash.com/photo-1511689660979-10d2b1aada49?auto=format&fit=crop&w=800&q=80", ingredientes: "Mussarela e orégano.", precoG: 38.90, precoM: 31.90 },
+            { nome: "🍕 Atum", imagem: "https://images.unsplash.com/photo-1604382355076-af4b0eb60143?auto=format&fit=crop&w=800&q=80", ingredientes: "Atum, cebola e mussarela.", precoG: 48.90, precoM: 41.90 },
+            { nome: "🍕 Romeu e Julieta", imagem: "https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&fit=crop&w=800&q=80", ingredientes: "Mussarela e goiabada.", precoG: 43.90, precoM: 36.90 }
+        ],
+        brotinho: [
+            { nome: "🍕 Brotinho A moda da casa", imagem: "https://images.unsplash.com/photo-1604382355076-af4b0eb60143?auto=format&fit=crop&w=800&q=80", ingredientes: "Molho, mussarela, presunto, milho, calabresa, cebola, catupiry e orégano.", precoG: 25.90, precoM: null },
+            { nome: "🍕 Brotinho Calabresa", imagem: "https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&fit=crop&w=800&q=80", ingredientes: "Calabresa fatiada, cebola e queijo.", precoG: 27.90, precoM: null },
+            { nome: "🍕 Brotinho Quatro Queijos", imagem: "https://images.unsplash.com/photo-1511689660979-10d2b1aada49?auto=format&fit=crop&w=800&q=80", ingredientes: "Mussarela, parmesão, provolone e gorgonzola.", precoG: 29.90, precoM: null },
+            { nome: "🍕 Brotinho Margherita", imagem: "https://images.unsplash.com/photo-1604382355076-af4b0eb60143?auto=format&fit=crop&w=800&q=80", ingredientes: "Molho especial, mussarela e manjericão.", precoG: 24.90, precoM: null },
+            { nome: "🍕 Brotinho Portuguesa", imagem: "https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&fit=crop&w=800&q=80", ingredientes: "Presunto, ovo, cebola, ervilha, mussarela.", precoG: 28.90, precoM: null},
+            { nome: "🍕 Brotinho Frango com Catupiry", imagem: "https://images.unsplash.com/photo-1511689660979-10d2b1aada49?auto=format&fit=crop&w=800&q=80", ingredientes: "Frango desfiado, catupiry e milho.", precoG: 29.90, precoM: null },
+            { nome: "🍕 Brotinho Pepperoni", imagem: "https://images.unsplash.com/photo-1604382355076-af4b0eb60143?auto=format&fit=crop&w=800&q=80", ingredientes: "Pepperoni e mussarela.", precoG: 30.90, precoM: null },
+            { nome: "🍕 Brotinho Napolitana", imagem: "https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&fit=crop&w=800&q=80", ingredientes: "Tomate, mussarela, parmesão e manjericão.", precoG: 26.90, precoM: null },
+            { nome: "🍕 Brotinho Mussarela", imagem: "https://images.unsplash.com/photo-1511689660979-10d2b1aada49?auto=format&fit=crop&w=800&q=80", ingredientes: "Mussarela e orégano.", precoG: 23.90, precoM: null }
+        ],
+        calzone: [
+            { nome: "Calzone A moda da casa", imagem: "https://images.unsplash.com/photo-1604382355076-af4b0eb60143?auto=format&fit=crop&w=800&q=80", ingredientes: "Molho, mussarela, presunto, milho, calabresa, cebola, catupiry e orégano.", precoG: 32.90, precoM: null },
+            { nome: "Calzone Calabresa", imagem: "https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&fit=crop&w=800&q=80", ingredientes: "Calabresa fatiada, cebola e queijo.", precoG: 34.90, precoM: null },
+            { nome: "Calzone Quatro Queijos", imagem: "https://images.unsplash.com/photo-1511689660979-10d2b1aada49?auto=format&fit=crop&w=800&q=80", ingredientes: "Mussarela, parmesão, provolone e gorgonzola.", precoG: 36.90, precoM: null },
+            { nome: "Calzone Margherita", imagem: "https://images.unsplash.com/photo-1604382355076-af4b0eb60143?auto=format&fit=crop&w=800&q=80", ingredientes: "Molho especial, mussarela e manjericão.", precoG: 31.90, precoM: null },
+                        { nome: "Calzone Portuguesa", imagem: "https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&fit=crop&w=800&q=80", ingredientes: "Presunto, ovo, cebola, ervilha, mussarela.", precoG: 35.90, precoM: null },
+            { nome: "Calzone Frango com Catupiry", imagem: "https://images.unsplash.com/photo-1511689660979-10d2b1aada49?auto=format&fit=crop&w=800&q=80", ingredientes: "Frango desfiado, catupiry e milho.", precoG: 36.90, precoM: null },
+            { nome: "Calzone Portuguesa", imagem: "https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&fit=crop&w=800&q=80", ingredientes: "Presunto, ovo, cebola, ervilha, mussarela.", precoG: 35.90, precoM: null },
+            { nome: "Calzone Frango com Catupiry", imagem: "https://images.unsplash.com/photo-1511689660979-10d2b1aada49?auto=format&fit=crop&w=800&q=80", ingredientes: "Frango desfiado, catupiry e milho.", precoG: 36.90, precoM: null },
+            { nome: "Calzone Mussarela", imagem: "https://images.unsplash.com/photo-1604382355076-af4b0eb60143?auto=format&fit=crop&w=800&q=80", ingredientes: "Mussarela e orégano.", precoG: 29.90, precoM: null }
+        ],
+        bebidas: [
+            { nome: "Coca-Cola 2L", imagem: "https://diariodepernambuco.com.br/dpmais/wp-content/uploads/2026/05/Coca-Cola.jpg", ingredientes: "", precoG: 15.00, precoM: null },
+            { nome: "Guaraná Antarctica 1L", imagem: "https://cdn.awsli.com.br/2610/2610989/produto/233534084/guarana-antarctica-pet-original-1l-ye8rcuexmh.png", ingredientes: "", precoG: 8.00, precoM: null },
+        ]
+    };
+
+    // Função para criar um card individual
+    function criarCard(item, index, categoria) {
+        const precoGFormatado = item.precoG.toFixed(2).replace('.', ',');
+        const temTamanhoM = item.precoM !== null;
+        
+        if (!temTamanhoM) {
+            // Bebidas e itens sem tamanho M
+            return `
+                <div class="card" data-card-id="${categoria}-${index}">
+                    <img src="${item.imagem}" alt="${item.nome}">
+                    <div class="card-content">
+                        <h3>${item.nome}</h3>
+                        <p>${item.ingredientes}</p>
+                        <div class="price">R$ ${precoGFormatado}</div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Itens com tamanhos G e M
+        const precoMFormatado = item.precoM.toFixed(2).replace('.', ',');
+        return `
+            <div class="card" data-card-id="${categoria}-${index}">
+                <img src="${item.imagem}" alt="${item.nome}">
+                <div class="card-content">
+                    <h3>${item.nome}</h3>
+                    <p>${item.ingredientes}</p>
+                    <div class="price-container">
+                        <div class="price" id="preco-${categoria}-${index}">R$ ${precoGFormatado}</div>
+                        <div class="size-buttons">
+                            <button class="size-btn active" data-size="G" data-price="${item.precoG}" data-card="${categoria}-${index}">G</button>
+                            <button class="size-btn" data-size="M" data-price="${item.precoM}" data-card="${categoria}-${index}">M</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    // Função para renderizar uma categoria inteira
+    function renderizarCategoria(categoria, idContainer) {
+        const container = document.getElementById(idContainer);
+        if (!container) return;
+        
+        const itens = cardapio[categoria];
+        let html = '';
+        itens.forEach((item, index) => {
+            html += criarCard(item, index, categoria);
+        });
+        container.innerHTML = html;
+    }
+
+    // Função para atualizar o preço ao clicar no botão
+    function atualizarPreco(cardId, tamanho, novoPreco) {
+        const elementoPreco = document.getElementById(`preco-${cardId}`);
+        if (elementoPreco) {
+            elementoPreco.textContent = `R$ ${novoPreco.toFixed(2).replace('.', ',')}`;
+        }
+        
+        // Atualizar o estilo dos botões deste card específico
+        const card = document.querySelector(`.card[data-card-id="${cardId}"]`);
+        if (card) {
+            const botoes = card.querySelectorAll('.size-btn');
+            botoes.forEach(botao => {
+                if (botao.getAttribute('data-size') === tamanho) {
+                    botao.classList.add('active');
+                } else {
+                    botao.classList.remove('active');
+                }
+            });
+        }
+    }
+
+    // Adicionar eventos de clique para todos os botões (delegação de eventos)
+    function adicionarEventos() {
+        document.addEventListener('click', (event) => {
+            const botao = event.target.closest('.size-btn');
+            if (!botao) return;
+            
+            const tamanho = botao.getAttribute('data-size');
+            const preco = parseFloat(botao.getAttribute('data-price'));
+            const cardId = botao.getAttribute('data-card');
+            
+            atualizarPreco(cardId, tamanho, preco);
+        });
+    }
+
+    // Renderizar todas as categorias
+    function renderizarCardapio() {
+        renderizarCategoria('pizza', 'menu-pizza');
+        renderizarCategoria('brotinho', 'menu-brotinho');
+        renderizarCategoria('calzone', 'menu-calzone');
+        renderizarCategoria('bebidas', 'menu-bebidas');
+    }
+
+    // Inicializar o sistema
+    function init() {
+        renderizarCardapio();
+        adicionarEventos();
+    }
+    
+    init();
+
+    // Função do Google Maps (mantida do seu código original)
+    function initMap() {
+        // Configuração do mapa (ajuste as coordenadas conforme necessário)
+        const location = { lat: -9.343987165140163, lng: -40.68256210182935 }; // Exemplo: Recife, ajuste para sua localização
+        const map = new google.maps.Map(document.getElementById("map"), {
+            zoom: 15,
+            center: location,
+        });
+        const marker = new google.maps.Marker({
+            position: location,
+            map: map,
+        });
+    }
+
+    // Tornar initMap global para o Google Maps
+    window.initMap = initMap;
 </script>
 
+<script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBHWFSVoMgSKoSrXTLz8ecKtnjr7FZOJzs&callback=initMap&libraries=&v=weekly"></script>
+
 <footer>
-  <p>Desenvolvido por <a href="https://github.com/Gus-96" target="_blank">Gus-96</a> &copy; 2026</p>
+    <p>Desenvolvido por <a href="https://github.com/Gus-96" target="_blank">Gus-96</a> &copy; 2026</p>
 </footer>
 
 </body>
